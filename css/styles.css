@@ -575,6 +575,8 @@ p:last-child {
   position: relative;
   display: grid;
   grid-template-areas: "stamp";
+  /* minmax(0, 1fr) keeps the stamp column from growing past the viewport. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
   width: 100%;
   isolation: isolate;
@@ -713,6 +715,20 @@ p:last-child {
   background: rgba(249, 244, 238, 0.12);
   color: #fff;
   border-color: rgba(249, 244, 238, 0.95);
+}
+
+@media (max-width: 600px) {
+  .btn-outline--on-dark-stamp {
+    color: var(--color-navy);
+    border-color: rgba(26, 39, 68, 0.35);
+    background: rgba(247, 242, 233, 0.94);
+  }
+
+  .btn-outline--on-dark-stamp:hover {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    border-color: rgba(26, 39, 68, 0.5);
+  }
 }
 
 .hero-stamp-copy--on-stamp .btn:focus-visible {
